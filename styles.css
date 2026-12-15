@@ -1,0 +1,202 @@
+:root {
+  color-scheme: light;
+  --ink: #1f2b27;
+  --muted: #68736f;
+  --paper: #fbfaf6;
+  --surface: #ffffff;
+  --sage: #667f70;
+  --sage-dark: #40594a;
+  --sage-light: #edf2ed;
+  --gold: #b89a62;
+  --line: #dde3dc;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(184, 154, 98, 0.08), transparent 28rem),
+    var(--paper);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+a {
+  color: var(--sage-dark);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+a:hover { color: #263a2e; }
+
+.index-header,
+.chapter-header {
+  margin-bottom: 20px;
+  padding: 28px 28px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 40px rgba(55, 72, 63, 0.08);
+}
+
+h2 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: clamp(1.45rem, 4vw, 2.15rem);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.teacher {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.volume-search,
+#q {
+  width: 100%;
+  height: 48px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  box-shadow: 0 4px 16px rgba(55, 72, 63, 0.05);
+  transition: border-color 160ms, box-shadow 160ms;
+}
+
+.volume-search:focus,
+#q:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 4px rgba(102, 127, 112, 0.12);
+}
+
+.search-status {
+  min-height: 24px;
+  margin: -8px 0 14px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.volume-grid,
+.v {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(48px, 1fr));
+  gap: 8px;
+  padding: 0;
+}
+
+.volume-grid a,
+.v a {
+  display: grid;
+  width: auto;
+  min-height: 48px;
+  place-items: center;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--sage-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(55, 72, 63, 0.04);
+  transition: transform 160ms, border-color 160ms, background 160ms;
+}
+
+.volume-grid a:hover,
+.v a:hover {
+  transform: translateY(-2px);
+  border-color: #b9c7bc;
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  text-decoration: none;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--sage-dark);
+  background: var(--sage-light);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.chapter-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.chapter-meta h2 { margin: 0; }
+
+a.h {
+  display: block;
+  margin: 3px 0;
+  padding: 10px 12px;
+  border-left: 3px solid transparent;
+  border-radius: 7px;
+  color: var(--ink);
+  line-height: 1.55;
+  transition: background 120ms, border-color 120ms;
+}
+
+a.h:hover {
+  border-left-color: var(--gold);
+  background: var(--sage-light);
+  text-decoration: none;
+}
+
+a.h[hidden] { display: none !important; }
+
+.chapter-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.chapter-nav a {
+  display: block;
+  min-height: 62px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.chapter-nav a:last-child { text-align: right; }
+.chapter-nav a[aria-disabled="true"] { visibility: hidden; }
+
+@media (max-width: 720px) {
+  body { padding: 12px; font-size: 16px; }
+  .index-header, .chapter-header { padding: 20px 16px; border-radius: 16px; }
+  .volume-grid, .v { grid-template-columns: repeat(5, minmax(48px, 1fr)); }
+  .volume-grid a, .v a { min-height: 44px; }
+  a.h { margin-left: -4px; padding: 9px 8px; }
+  .chapter-nav { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 380px) {
+  .volume-grid, .v { grid-template-columns: repeat(4, minmax(48px, 1fr)); }
+  .chapter-nav { grid-template-columns: 1fr; }
+  .chapter-nav a:last-child { text-align: left; }
+}
